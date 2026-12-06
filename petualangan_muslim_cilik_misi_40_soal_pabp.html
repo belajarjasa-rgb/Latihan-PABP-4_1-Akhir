@@ -1,0 +1,1690 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Petualangan Muslim Cilik – Misi 40 Soal PABP</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Fredoka (Ramah Anak & Modern) + Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Tone.js untuk Efek Suara & Musik Latar Islami Tanpa File Eksternal -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+    <!-- Canvas Confetti untuk Perayaan Hasil -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['Fredoka', 'sans-serif'],
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        emerald: {
+                            850: '#064e3b',
+                            950: '#022c22',
+                        },
+                        gold: {
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                        }
+                    },
+                    animation: {
+                        'float': 'float 4s ease-in-out infinite',
+                        'float-slow': 'float 6s ease-in-out infinite',
+                        'twinkle': 'twinkle 2.5s ease-in-out infinite',
+                        'pop': 'pop 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275)',
+                        'slide-in': 'slideIn 0.3s ease-out forwards',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        },
+                        twinkle: {
+                            '0%, 100%': { opacity: '1', transform: 'scale(1)' },
+                            '50%': { opacity: '0.4', transform: 'scale(0.8)' },
+                        },
+                        pop: {
+                            '0%': { transform: 'scale(0.92)', opacity: '0.6' },
+                            '100%': { transform: 'scale(1)', opacity: '1' },
+                        },
+                        slideIn: {
+                            '0%': { opacity: '0', transform: 'translateX(16px)' },
+                            '100%': { opacity: '1', transform: 'translateX(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background: radial-gradient(circle at top right, #0f766e, #064e3b 45%, #0f172a 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Pola Geometri Islami Halus di Latar Belakang */
+        .islamic-pattern {
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23fbbf24' fill-opacity='0.07'%3E%3Cpath d='M30 0l7.5 12.5L50 10l-2.5 12.5L60 30l-12.5 7.5L50 50l-12.5-2.5L30 60l-7.5-12.5L10 50l2.5-12.5L0 30l12.5-7.5L10 10l12.5 2.5z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        /* Gaya Tombol 3D Ramah Anak */
+        .btn-3d {
+            transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 5px 0 rgba(0, 0, 0, 0.22);
+        }
+        .btn-3d:active:not(:disabled) {
+            transform: translateY(4px);
+            box-shadow: 0 1px 0 rgba(0, 0, 0, 0.22);
+        }
+
+        .btn-gold {
+            background: linear-gradient(180deg, #fcd34d 0%, #f59e0b 100%);
+            box-shadow: 0 6px 0 #b45309, 0 10px 20px rgba(245, 158, 11, 0.35);
+        }
+        .btn-gold:active:not(:disabled) {
+            transform: translateY(4px);
+            box-shadow: 0 2px 0 #b45309;
+        }
+
+        .btn-emerald {
+            background: linear-gradient(180deg, #10b981 0%, #059669 100%);
+            box-shadow: 0 5px 0 #065f46;
+        }
+        .btn-emerald:active:not(:disabled) {
+            transform: translateY(4px);
+            box-shadow: 0 1px 0 #065f46;
+        }
+
+        .btn-blue {
+            background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%);
+            box-shadow: 0 5px 0 #075985;
+        }
+        .btn-blue:active:not(:disabled) {
+            transform: translateY(4px);
+            box-shadow: 0 1px 0 #075985;
+        }
+
+        /* Kartu Kaca Modern */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(12px);
+            border: 3px solid rgba(251, 191, 36, 0.55);
+            box-shadow: 0 20px 45px -12px rgba(0, 0, 0, 0.45);
+        }
+
+        /* Scrollbar Kustom untuk Modal Nomor Soal */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+    </style>
+</head>
+<body class="islamic-pattern text-slate-800 font-sans select-none flex flex-col justify-between">
+
+    <!-- ==================== HEADER KONTROL ATAS (AUDIO & FULLSCREEN) ==================== -->
+    <header class="w-full max-w-5xl mx-auto px-4 pt-3 pb-1 flex items-center justify-between z-30">
+        <div class="flex items-center gap-2 bg-emerald-950/75 border border-amber-400/40 px-3 py-1.5 rounded-full text-amber-300 text-xs sm:text-sm font-bold shadow-md">
+            <span class="text-base">🌙</span>
+            <span class="font-display tracking-wide">PABP KELAS 4 SD</span>
+        </div>
+
+        <div class="flex items-center gap-2">
+            <!-- Tombol Musik Latar -->
+            <button id="btn-music" onclick="toggleMusic()" title="Musik Latar"
+                class="btn-3d bg-white/95 hover:bg-amber-50 text-emerald-800 border-2 border-amber-400/60 px-3 py-2 rounded-2xl flex items-center gap-1.5 text-xs sm:text-sm font-bold">
+                <span id="icon-music" class="text-base">🔇</span>
+                <span class="hidden sm:inline" id="label-music">Musik Off</span>
+            </button>
+
+            <!-- Tombol Efek Suara -->
+            <button id="btn-sfx" onclick="toggleSfx()" title="Efek Suara"
+                class="btn-3d bg-white/95 hover:bg-amber-50 text-emerald-800 border-2 border-amber-400/60 px-3 py-2 rounded-2xl flex items-center gap-1.5 text-xs sm:text-sm font-bold">
+                <span id="icon-sfx" class="text-base">🔊</span>
+                <span class="hidden sm:inline" id="label-sfx">SFX On</span>
+            </button>
+
+            <!-- Tombol Fullscreen -->
+            <button id="btn-fullscreen" onclick="toggleFullscreen()" title="Layar Penuh"
+                class="btn-3d bg-amber-400 hover:bg-amber-300 text-emerald-950 border-2 border-amber-200 px-3 py-2 rounded-2xl flex items-center gap-1.5 text-xs sm:text-sm font-extrabold">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"/>
+                </svg>
+                <span class="hidden sm:inline">Layar Penuh</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- ==================== KOTAK PESAN / TOAST KUSTOM (PENGGANTI ALERT) ==================== -->
+    <div id="toast-container" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 pointer-events-none w-11/12 max-w-md transition-all duration-300 opacity-0 -translate-y-4">
+        <div id="toast-box" class="bg-rose-600 text-white px-5 py-3.5 rounded-2xl shadow-2xl border-2 border-white flex items-center gap-3 font-bold text-sm sm:text-base">
+            <span id="toast-icon" class="text-xl">⚠️</span>
+            <span id="toast-message">Pesan notifikasi</span>
+        </div>
+    </div>
+
+    <!-- ==================== KONTAINER UTAMA APLIKASI ==================== -->
+    <main class="w-full max-w-4xl mx-auto px-3 sm:px-6 py-3 flex-grow flex items-center justify-center">
+
+        <!-- ==================== 1. HALAMAN PEMBUKA (WELCOME SCREEN) ==================== -->
+        <section id="screen-welcome" class="w-full glass-card rounded-3xl p-5 sm:p-8 relative overflow-hidden animate-pop">
+            <!-- Dekorasi Bintang & Bulan -->
+            <div class="absolute top-3 left-5 text-amber-400 text-xl animate-twinkle">✨</div>
+            <div class="absolute top-6 right-8 text-amber-400 text-2xl animate-twinkle" style="animation-delay: 0.8s;">⭐</div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                <!-- Kolom Ilustrasi 3D Kartun Anak Muslim & Masjid -->
+                <div class="lg:col-span-5 flex flex-col items-center justify-center bg-gradient-to-b from-sky-100 via-emerald-50 to-amber-50 rounded-3xl p-4 border-2 border-amber-200/80 relative shadow-inner">
+                    <!-- SVG Ilustrasi Kartun 3D Anak Muslim, Muslimah, Masjid, Bulan Sabit & Al-Qur'an -->
+                    <svg viewBox="0 0 360 290" class="w-full max-w-[290px] h-auto drop-shadow-md animate-float">
+                        <defs>
+                            <radialGradient id="skyGrad" cx="50%" cy="30%" r="70%">
+                                <stop offset="0%" stop-color="#bae6fd"/>
+                                <stop offset="100%" stop-color="#e0f2fe"/>
+                            </radialGradient>
+                            <linearGradient id="domeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#34d399"/>
+                                <stop offset="100%" stop-color="#059669"/>
+                            </linearGradient>
+                            <linearGradient id="goldGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" stop-color="#fde047"/>
+                                <stop offset="100%" stop-color="#d97706"/>
+                            </linearGradient>
+                            <radialGradient id="skinGrad" cx="40%" cy="35%" r="65%">
+                                <stop offset="0%" stop-color="#ffedd5"/>
+                                <stop offset="100%" stop-color="#fed7aa"/>
+                            </radialGradient>
+                            <linearGradient id="blueRobe" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#38bdf8"/>
+                                <stop offset="100%" stop-color="#0284c7"/>
+                            </linearGradient>
+                            <linearGradient id="hijabGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#f472b6"/>
+                                <stop offset="100%" stop-color="#db2777"/>
+                            </linearGradient>
+                        </defs>
+
+                        <!-- Latar Langit Lingkaran -->
+                        <circle cx="180" cy="145" r="130" fill="url(#skyGrad)"/>
+
+                        <!-- Bulan Sabit & Bintang Emas -->
+                        <path d="M72 45 A24 24 0 1 0 98 74 A19 19 0 1 1 72 45 Z" fill="url(#goldGrad)"/>
+                        <polygon points="106,42 109,49 116,49 110,53 112,60 106,56 100,60 102,53 96,49 103,49" fill="#f59e0b"/>
+                        <polygon points="278,52 280,57 286,57 281,60 283,66 278,62 273,66 275,60 270,57 276,57" fill="#f59e0b"/>
+
+                        <!-- Siluet Masjid 3D di Belakang -->
+                        <!-- Menara Kiri & Kanan -->
+                        <rect x="82" y="95" width="18" height="95" rx="4" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+                        <path d="M80 95 Q91 72 102 95 Z" fill="url(#goldGrad)"/>
+                        <rect x="260" y="95" width="18" height="95" rx="4" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+                        <path d="M258 95 Q269 72 280 95 Z" fill="url(#goldGrad)"/>
+                        <!-- Kubah Utama -->
+                        <path d="M125 135 Q180 65 235 135 Z" fill="url(#domeGrad)"/>
+                        <rect x="178" y="68" width="4" height="14" fill="#f59e0b"/>
+                        <circle cx="180" cy="66" r="4" fill="#fbbf24"/>
+                        <!-- Badan Masjid -->
+                        <rect x="108" y="135" width="144" height="65" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
+                        <path d="M162 200 L162 162 Q180 145 198 162 L198 200 Z" fill="#0f766e"/>
+
+                        <!-- Karakter 1: Anak Muslim Laki-Laki (Kiri) -->
+                        <g transform="translate(65, 128)">
+                            <!-- Badan Baju Koko Biru -->
+                            <path d="M22 72 Q50 62 78 72 L86 125 L14 125 Z" fill="url(#blueRobe)"/>
+                            <rect x="46" y="70" width="8" height="32" rx="3" fill="#e0f2fe"/>
+                            <!-- Kepala 3D -->
+                            <circle cx="50" cy="44" r="28" fill="url(#skinGrad)"/>
+                            <!-- Peci Putih & Emas -->
+                            <path d="M24 34 Q50 16 76 34 L73 20 Q50 10 27 20 Z" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+                            <rect x="25" y="29" width="50" height="4" rx="2" fill="#f59e0b"/>
+                            <!-- Mata & Senyum Ceria -->
+                            <circle cx="40" cy="44" r="3.5" fill="#1e293b"/>
+                            <circle cx="60" cy="44" r="3.5" fill="#1e293b"/>
+                            <circle cx="41" cy="43" r="1.2" fill="#ffffff"/>
+                            <circle cx="61" cy="43" r="1.2" fill="#ffffff"/>
+                            <circle cx="34" cy="51" r="4" fill="#fda4af" opacity="0.6"/>
+                            <circle cx="66" cy="51" r="4" fill="#fda4af" opacity="0.6"/>
+                            <path d="M43 54 Q50 62 57 54" fill="none" stroke="#be123c" stroke-width="2.5" stroke-linecap="round"/>
+                        </g>
+
+                        <!-- Karakter 2: Anak Muslimah Perempuan (Kanan) -->
+                        <g transform="translate(195, 130)">
+                            <!-- Hijab Pink 3D -->
+                            <path d="M16 48 Q16 12 50 12 Q84 12 84 48 L92 118 L8 118 Z" fill="url(#hijabGrad)"/>
+                            <!-- Wajah -->
+                            <circle cx="50" cy="45" r="25" fill="url(#skinGrad)"/>
+                            <!-- Mata & Senyum -->
+                            <circle cx="41" cy="44" r="3.5" fill="#1e293b"/>
+                            <circle cx="59" cy="44" r="3.5" fill="#1e293b"/>
+                            <circle cx="42" cy="43" r="1.2" fill="#ffffff"/>
+                            <circle cx="60" cy="43" r="1.2" fill="#ffffff"/>
+                            <circle cx="35" cy="50" r="4" fill="#fda4af" opacity="0.65"/>
+                            <circle cx="65" cy="50" r="4" fill="#fda4af" opacity="0.65"/>
+                            <path d="M44 53 Q50 60 56 53" fill="none" stroke="#be123c" stroke-width="2.5" stroke-linecap="round"/>
+                        </g>
+
+                        <!-- Buku Al-Qur'an Terbuka di Tengah Depan -->
+                        <g transform="translate(132, 212)">
+                            <!-- Rehal / Penyangga Kayu -->
+                            <path d="M12 45 L48 25 L84 45" fill="none" stroke="#92400e" stroke-width="6" stroke-linecap="round"/>
+                            <!-- Sampul Emas & Hijau -->
+                            <path d="M4 18 L48 26 L92 18 L88 36 L48 44 L8 36 Z" fill="#065f46" stroke="#fbbf24" stroke-width="2.5"/>
+                            <!-- Halaman Putih -->
+                            <path d="M8 15 Q28 10 48 22 Q68 10 88 15 L85 32 Q68 27 48 38 Q28 27 11 32 Z" fill="#fffbeb"/>
+                            <line x1="48" y1="22" x2="48" y2="38" stroke="#d97706" stroke-width="1.5"/>
+                            <!-- Garis Kaligrafi -->
+                            <line x1="18" y1="21" x2="40" y2="24" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+                            <line x1="18" y1="26" x2="38" y2="29" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+                            <line x1="56" y1="24" x2="78" y2="21" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+                            <line x1="58" y1="29" x2="78" y2="26" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+                        </g>
+                    </svg>
+
+                    <div class="mt-2 bg-emerald-800 text-amber-300 px-4 py-1 rounded-full text-xs font-extrabold tracking-wider shadow">
+                        ✨ SIAP MENJADI JUARA PABP? ✨
+                    </div>
+                </div>
+
+                <!-- Kolom Judul & Form Identitas -->
+                <div class="lg:col-span-7 flex flex-col justify-center text-center lg:text-left">
+                    <div class="inline-flex items-center justify-center lg:justify-start gap-2 mb-2">
+                        <span class="bg-amber-100 text-amber-800 border border-amber-300 px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider">
+                            🕌 Game PABP Kelas 4 SD
+                        </span>
+                        <span class="bg-emerald-100 text-emerald-800 border border-emerald-300 px-3 py-1 rounded-full text-xs font-extrabold">
+                            40 Misi Soal
+                        </span>
+                    </div>
+
+                    <h1 class="font-display text-3xl sm:text-4xl lg:text-[40px] font-bold text-emerald-950 leading-tight mb-2">
+                        PETUALANGAN <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-600 via-teal-600 to-amber-600">MUSLIM CILIK</span>
+                    </h1>
+                    <p class="text-slate-600 text-sm sm:text-base font-medium mb-5">
+                        Ayo uji pemahamanmu tentang Surah Al-Hujurat, Toleransi, Asmaul Husna, Usia Balig, dan Kisah Hijrah Nabi Muhammad SAW!
+                    </p>
+
+                    <!-- Form Input Nama & Kelas -->
+                    <div class="space-y-3.5 bg-slate-50/90 p-4 sm:p-5 rounded-2xl border-2 border-slate-200/80 mb-5">
+                        <div>
+                            <label for="input-nama" class="block text-left text-xs sm:text-sm font-extrabold text-emerald-900 uppercase tracking-wide mb-1">
+                                👤 Nama Lengkap Siswa <span class="text-rose-500">*</span>
+                            </label>
+                            <input type="text" id="input-nama" placeholder="Contoh: Ahmad Fauzan" autocomplete="off"
+                                class="w-full px-4 py-3 rounded-xl border-2 border-slate-300 focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/20 outline-none font-bold text-slate-800 text-base transition bg-white">
+                        </div>
+
+                        <div>
+                            <label for="input-kelas" class="block text-left text-xs sm:text-sm font-extrabold text-emerald-900 uppercase tracking-wide mb-1">
+                                🏫 Kelas <span class="text-rose-500">*</span>
+                            </label>
+                            <input type="text" id="input-kelas" placeholder="Contoh: 4A atau IV-B" autocomplete="off"
+                                class="w-full px-4 py-3 rounded-xl border-2 border-slate-300 focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/20 outline-none font-bold text-slate-800 text-base transition bg-white">
+                        </div>
+                    </div>
+
+                    <!-- Tombol Mulai Permainan -->
+                    <button onclick="startGame()"
+                        class="btn-gold w-full py-4 px-6 rounded-2xl font-display text-lg sm:text-xl font-bold text-emerald-950 flex items-center justify-center gap-3 cursor-pointer">
+                        <span>🚀 MULAI PERMAINAN</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 2. HALAMAN BERMAIN (QUIZ GAMEPLAY) ==================== -->
+        <section id="screen-quiz" class="hidden w-full flex-col gap-3 sm:gap-4">
+
+            <!-- Bar Info Atas: Profil Siswa, Timer, dan Tombol Peta Nomor Soal -->
+            <div class="glass-card rounded-2xl p-3 sm:px-5 sm:py-3.5 flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-700 text-white flex items-center justify-center font-display font-bold text-lg shadow">
+                        👦
+                    </div>
+                    <div>
+                        <p id="hud-nama" class="font-extrabold text-emerald-950 text-sm sm:text-base leading-tight">Nama Siswa</p>
+                        <p id="hud-kelas" class="text-xs font-bold text-emerald-700">Kelas 4</p>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <!-- Timer -->
+                    <div class="bg-amber-50 border-2 border-amber-300 px-3 py-1.5 rounded-xl flex items-center gap-1.5 text-amber-900 font-extrabold text-xs sm:text-sm">
+                        <span>⏱️</span>
+                        <span id="hud-timer">00:00</span>
+                    </div>
+
+                    <!-- Tombol Daftar Nomor Soal -->
+                    <button onclick="openNavModal()"
+                        class="btn-3d btn-blue text-white px-3.5 py-2 rounded-xl font-extrabold text-xs sm:text-sm flex items-center gap-1.5">
+                        <span>🔢</span>
+                        <span>Nomor Soal</span>
+                        <span id="badge-answered" class="bg-white text-sky-800 px-1.5 py-0.5 rounded-md text-xs font-black">0/40</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Progress Bar & Nomor Soal -->
+            <div class="glass-card rounded-2xl p-3.5 sm:px-6 sm:py-4">
+                <div class="flex items-center justify-between text-xs sm:text-sm font-extrabold mb-2">
+                    <span class="text-emerald-900 bg-emerald-100 px-3 py-1 rounded-full">
+                        Soal <span id="q-current-num" class="text-emerald-700 text-base">1</span> dari 40
+                    </span>
+                    <span id="q-topic-badge" class="text-amber-800 bg-amber-100 px-3 py-1 rounded-full truncate max-w-[180px] sm:max-w-xs">
+                        Materi PABP
+                    </span>
+                </div>
+                <div class="w-full h-3.5 bg-slate-200 rounded-full overflow-hidden p-0.5 border border-slate-300">
+                    <div id="progress-bar" class="h-full bg-gradient-to-r from-emerald-500 via-teal-400 to-amber-400 rounded-full transition-all duration-300" style="width: 2.5%;"></div>
+                </div>
+            </div>
+
+            <!-- Kartu Pertanyaan & 4 Pilihan Jawaban -->
+            <div id="question-card" class="glass-card rounded-3xl p-5 sm:p-8 animate-slide-in">
+                <!-- Teks Pertanyaan -->
+                <div class="mb-6">
+                    <p id="q-text" class="font-display text-lg sm:text-2xl font-semibold text-slate-800 leading-relaxed">
+                        Memuat pertanyaan...
+                    </p>
+                </div>
+
+                <!-- 4 Pilihan Jawaban (A, B, C, D) -->
+                <div id="options-container" class="grid grid-cols-1 gap-3 sm:gap-3.5">
+                    <!-- Diisi secara dinamis oleh JS -->
+                </div>
+            </div>
+
+            <!-- Navigasi Bawah: Sebelumnya & Selanjutnya / Selesai -->
+            <div class="flex items-center justify-between gap-3 pt-1">
+                <button id="btn-prev" onclick="prevQuestion()"
+                    class="btn-3d bg-white hover:bg-slate-100 disabled:opacity-40 disabled:pointer-events-none text-slate-700 border-2 border-slate-300 px-4 sm:px-6 py-3.5 rounded-2xl font-extrabold text-sm sm:text-base flex items-center gap-2">
+                    <span>⬅️</span>
+                    <span>SEBELUMNYA</span>
+                </button>
+
+                <button id="btn-next" onclick="nextQuestion()"
+                    class="btn-3d btn-emerald text-white px-5 sm:px-8 py-3.5 rounded-2xl font-extrabold text-sm sm:text-base flex items-center gap-2 ml-auto">
+                    <span id="btn-next-label">SELANJUTNYA</span>
+                    <span id="btn-next-icon">➡️</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- ==================== 3. HALAMAN KONFIRMASI SEBELUM KIRIM ==================== -->
+        <section id="screen-confirm" class="hidden w-full max-w-xl glass-card rounded-3xl p-6 sm:p-8 text-center animate-pop">
+            <div class="w-20 h-20 mx-auto mb-4 rounded-full bg-amber-100 border-4 border-amber-400 flex items-center justify-center text-4xl shadow-md">
+                📋
+            </div>
+
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-emerald-950 mb-2">
+                Konfirmasi Pengiriman Misi
+            </h2>
+            <p class="text-slate-600 text-sm sm:text-base mb-5">
+                Periksa kembali kelengkapan jawabanmu sebelum dikirimkan ke Bapak/Ibu Guru.
+            </p>
+
+            <!-- Ringkasan Status Soal -->
+            <div class="grid grid-cols-2 gap-3 mb-5">
+                <div class="bg-emerald-50 border-2 border-emerald-300 rounded-2xl p-3.5">
+                    <p class="text-xs font-bold text-emerald-700 uppercase">Sudah Dijawab</p>
+                    <p id="confirm-answered" class="font-display text-3xl font-bold text-emerald-600">0</p>
+                </div>
+                <div class="bg-rose-50 border-2 border-rose-300 rounded-2xl p-3.5">
+                    <p class="text-xs font-bold text-rose-700 uppercase">Belum Dijawab</p>
+                    <p id="confirm-unanswered" class="font-display text-3xl font-bold text-rose-600">40</p>
+                </div>
+            </div>
+
+            <!-- Peringatan Jika Ada Soal Kosong -->
+            <div id="confirm-warning" class="hidden bg-amber-50 border-2 border-amber-400 text-amber-900 rounded-2xl p-4 mb-5 text-left text-xs sm:text-sm font-semibold flex items-start gap-3">
+                <span class="text-2xl">⚠️</span>
+                <div>
+                    <p class="font-extrabold">Masih ada soal yang belum dijawab!</p>
+                    <p class="mt-0.5">Sebaiknya lengkapi semua jawaban dulu agar nilaimu maksimal. Tekan tombol <b>Kembali Lengkapi Jawaban</b> di bawah.</p>
+                </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-3">
+                <button onclick="backToQuiz()"
+                    class="btn-3d bg-white hover:bg-slate-100 text-slate-800 border-2 border-slate-300 flex-1 py-3.5 px-5 rounded-2xl font-extrabold text-sm sm:text-base">
+                    🔍 Kembali Lengkapi Jawaban
+                </button>
+                <button id="btn-submit-final" onclick="submitAnswers()"
+                    class="btn-3d btn-gold text-emerald-950 flex-1 py-3.5 px-5 rounded-2xl font-display font-bold text-base sm:text-lg">
+                    🚀 KIRIM JAWABAN
+                </button>
+            </div>
+        </section>
+
+        <!-- ==================== 4. HALAMAN HASIL AKHIR (SCORE & CERTIFICATE) ==================== -->
+        <section id="screen-result" class="hidden w-full max-w-2xl glass-card rounded-3xl p-6 sm:p-8 text-center animate-pop">
+            <!-- Status Penyimpanan Spreadsheet -->
+            <div id="sync-status-banner" class="mb-4 px-4 py-3 rounded-2xl border-2 text-xs sm:text-sm font-extrabold flex flex-wrap items-center justify-center gap-2 bg-sky-50 border-sky-300 text-sky-800">
+                <span class="animate-spin">⏳</span>
+                <span>Sedang mengirim dan memvalidasi hasil ke Google Spreadsheet...</span>
+            </div>
+
+            <div class="text-5xl sm:text-6xl mb-2 animate-float" id="result-trophy">🏆</div>
+            <h2 id="result-motivation" class="font-display text-2xl sm:text-3xl font-bold text-emerald-900 mb-1">
+                LUAR BIASA! KAMU HEBAT!
+            </h2>
+            <p class="text-slate-600 text-sm font-semibold mb-5">
+                Misi 40 Soal PABP Kelas 4 SD Telah Selesai!
+            </p>
+
+            <!-- Kartu Nilai Utama -->
+            <div class="bg-gradient-to-br from-emerald-800 to-teal-900 text-white rounded-3xl p-5 sm:p-6 mb-5 shadow-xl border-2 border-amber-400">
+                <div class="flex flex-col sm:flex-row items-center justify-between gap-4 border-b border-white/15 pb-4 mb-4">
+                    <div class="text-center sm:text-left">
+                        <p class="text-amber-300 text-xs font-extrabold uppercase tracking-wider">Petualang Muslim</p>
+                        <p id="res-nama" class="font-display text-xl sm:text-2xl font-bold">Nama Siswa</p>
+                        <p id="res-kelas" class="text-emerald-200 text-sm font-bold">Kelas 4</p>
+                    </div>
+                    <div class="bg-white/10 backdrop-blur px-6 py-3 rounded-2xl border border-amber-300/40">
+                        <p class="text-amber-300 text-xs font-extrabold uppercase">Nilai Akhir</p>
+                        <p id="res-score" class="font-display text-4xl sm:text-5xl font-bold text-amber-300">100</p>
+                    </div>
+                </div>
+
+                <!-- Rincian Statistik -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-center">
+                    <div class="bg-white/10 rounded-xl p-2.5">
+                        <p class="text-emerald-200 text-[11px] font-bold uppercase">Benar</p>
+                        <p id="res-correct" class="font-display text-xl font-bold text-emerald-300">0</p>
+                    </div>
+                    <div class="bg-white/10 rounded-xl p-2.5">
+                        <p class="text-rose-200 text-[11px] font-bold uppercase">Salah</p>
+                        <p id="res-wrong" class="font-display text-xl font-bold text-rose-300">0</p>
+                    </div>
+                    <div class="bg-white/10 rounded-xl p-2.5">
+                        <p class="text-amber-200 text-[11px] font-bold uppercase">Persentase</p>
+                        <p id="res-percent" class="font-display text-xl font-bold text-amber-300">0%</p>
+                    </div>
+                    <div class="bg-white/10 rounded-xl p-2.5">
+                        <p class="text-sky-200 text-[11px] font-bold uppercase">Waktu</p>
+                        <p id="res-time" class="font-display text-xl font-bold text-sky-300">00:00</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tombol Aksi Akhir -->
+            <div class="flex flex-col sm:flex-row gap-3">
+                <button onclick="playAgain()"
+                    class="btn-3d btn-emerald text-white flex-1 py-3.5 px-5 rounded-2xl font-extrabold text-sm sm:text-base flex items-center justify-center gap-2">
+                    <span>🔄</span>
+                    <span>MAIN LAGI</span>
+                </button>
+                <button onclick="goHome()"
+                    class="btn-3d bg-white hover:bg-slate-100 text-emerald-950 border-2 border-slate-300 flex-1 py-3.5 px-5 rounded-2xl font-extrabold text-sm sm:text-base flex items-center justify-center gap-2">
+                    <span>🏠</span>
+                    <span>KEMBALI KE BERANDA</span>
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== MODAL PETA NOMOR SOAL (1 - 40) ==================== -->
+    <div id="modal-nav" class="fixed inset-0 bg-slate-950/75 backdrop-blur-sm z-40 hidden items-center justify-center p-4">
+        <div class="bg-white w-full max-w-lg rounded-3xl p-5 sm:p-6 border-4 border-amber-400 shadow-2xl animate-pop">
+            <div class="flex items-center justify-between pb-3 mb-4 border-b border-slate-200">
+                <div>
+                    <h3 class="font-display text-xl font-bold text-emerald-950">Peta Nomor Soal</h3>
+                    <p class="text-xs text-slate-500 font-semibold">Ketuk nomor untuk melompat ke soal tersebut</p>
+                </div>
+                <button onclick="closeNavModal()" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-rose-100 text-slate-600 hover:text-rose-600 font-black text-lg">
+                    ✕
+                </button>
+            </div>
+
+            <!-- Legenda Warna -->
+            <div class="flex flex-wrap items-center gap-3 text-xs font-bold mb-4">
+                <span class="flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded bg-emerald-500 inline-block"></span> Sudah Dijawab</span>
+                <span class="flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded bg-slate-200 border border-slate-300 inline-block"></span> Belum Dijawab</span>
+                <span class="flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded ring-2 ring-amber-500 bg-amber-100 inline-block"></span> Sedang Dibuka</span>
+            </div>
+
+            <!-- Grid 40 Tombol Nomor -->
+            <div id="nav-grid" class="grid grid-cols-5 sm:grid-cols-8 gap-2 max-h-64 overflow-y-auto p-1">
+                <!-- Diisi dinamis oleh JS -->
+            </div>
+
+            <div class="mt-5 pt-3 border-t border-slate-200 flex justify-between items-center">
+                <button onclick="closeNavModal()" class="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-700 font-extrabold text-xs sm:text-sm">
+                    Tutup
+                </button>
+                <button onclick="closeNavModal(); openConfirmScreen();" class="btn-3d btn-gold px-5 py-2.5 rounded-xl text-emerald-950 font-extrabold text-xs sm:text-sm">
+                    Selesai & Periksa ✅
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== FOOTER RINGKAS ==================== -->
+    <footer class="w-full text-center py-2.5 text-emerald-200/75 text-xs font-medium">
+        Petualangan Muslim Cilik • Evaluasi Interaktif PABP Kelas 4 SD
+    </footer>
+
+    <!-- ==================== SCRIPT LOGIKA GAME, BANK SOAL & INTEGRASI SPREADSHEET ==================== -->
+    <script>
+        /**
+         * =========================================================================
+         * KONFIGURASI URL GOOGLE APPS SCRIPT WEB APP
+         * =========================================================================
+         * Terhubung langsung ke Google Apps Script Web App Anda.
+         */
+        const GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbz__WcIL1WofCoI0ZM4RPpCAuirukE_n81r4RzAs6xdcLVOVoMp26QajA4s0TNP3leyyQ/exec";
+
+        /**
+         * =========================================================================
+         * BANK 40 SOAL PABP KELAS 4 SD (SESUAI MATERI PDF SUMBER)
+         * =========================================================================
+         * Pembagian materi:
+         * 1. Surah Al-Hujurat ayat 12-13 & tolong-menolong dalam kebaikan: 7 soal (ID 1-7)
+         * 2. Toleransi, kerukunan, persaudaraan & menghargai perbedaan agama: 7 soal (ID 8-14)
+         * 3. Asmaul Husna (Al-Malik, Al-Aziz, Al-Quddus, Al-Mu'min): 8 soal (ID 15-22)
+         * 4. Akil balig, tanda-tanda balig & kewajiban setelah balig: 7 soal (ID 23-29)
+         * 5. Sejarah hijrah Nabi Muhammad SAW dari Mekah ke Madinah: 11 soal (ID 30-40)
+         *
+         * Catatan: Properti `answer` menyimpan indeks jawaban benar (0-3) pada array `options` awal.
+         * Saat game dimulai, posisi opsi akan diacak dan kunci jawaban otomatis mengikuti!
+         */
+        const QUESTION_BANK = [
+            // --- BAGIAN 1: SURAH AL-HUJURAT AYAT 12-13 & TOLONG-MENOLONG (7 SOAL) ---
+            {
+                id: 1,
+                topic: "Q.S. Al-Hujurat & Kebaikan",
+                question: "Allah SWT menciptakan manusia bersuku-suku dan berbangsa-bangsa agar saling mengenal. Pesan mulia ini terdapat dalam Al-Qur'an surah ....",
+                options: [
+                    "Al-Hujurat ayat 13",
+                    "Al-Hujurat ayat 12",
+                    "Al-Hujurat ayat 2",
+                    "Al-Hujurat ayat 3"
+                ],
+                answer: 0
+            },
+            {
+                id: 2,
+                topic: "Q.S. Al-Hujurat & Kebaikan",
+                question: "Menurut Surah Al-Hujurat ayat 13, orang yang paling mulia di sisi Allah SWT adalah ....",
+                options: [
+                    "Orang yang paling bertakwa",
+                    "Orang yang paling kaya hartanya",
+                    "Orang yang paling tinggi jabatannya",
+                    "Orang yang paling banyak sukunya"
+                ],
+                answer: 0
+            },
+            {
+                id: 3,
+                topic: "Q.S. Al-Hujurat & Kebaikan",
+                question: "Perilaku sehari-hari berikut yang mencerminkan pengamalan Surah Al-Hujurat ayat 13 adalah ....",
+                options: [
+                    "Menolong teman yang kesusahan tanpa memandang perbedaan suku dan agama",
+                    "Mencari-cari kesalahan dan kekurangan teman di kelas",
+                    "Hanya mau berteman dengan anak yang berasal dari daerah yang sama",
+                    "Menolak mendengarkan pendapat teman yang berbeda kelompok"
+                ],
+                answer: 0
+            },
+            {
+                id: 4,
+                topic: "Q.S. Al-Hujurat & Kebaikan",
+                question: "Dalam Surah Al-Hujurat ayat 12, Allah SWT melarang umat Islam untuk berprasangka buruk, mencari kesalahan orang lain, dan bergunjing (menggibah) karena perbuatan itu diibaratkan seperti ....",
+                options: [
+                    "Memakan daging saudaranya sendiri yang sudah mati",
+                    "Membakar kayu kering di tengah hutan",
+                    "Membuang air bersih ke tengah lautan",
+                    "Menyimpan bara api di dalam saku baju"
+                ],
+                answer: 0
+            },
+            {
+                id: 5,
+                topic: "Q.S. Al-Hujurat & Kebaikan",
+                question: "Arti potongan ayat: '... dan tolong-menolonglah kamu dalam mengerjakan kebaikan dan takwa ...'. Contoh penerapan ayat tersebut adalah ....",
+                options: [
+                    "Mengajak teman melaksanakan salat berjamaah dan mengaji di masjid",
+                    "Mengajak teman bermain game online hingga lupa waktu belajar",
+                    "Membantu teman menyontek saat ulangan harian berlangsung",
+                    "Mengajak adik bermain terus sepanjang hari tanpa istirahat"
+                ],
+                answer: 0
+            },
+            {
+                id: 6,
+                topic: "Q.S. Al-Hujurat & Kebaikan",
+                question: "Umat Islam diperbolehkan bekerja sama dan tolong-menolong dengan pemeluk agama lain dalam kehidupan bermasyarakat, selama tidak menyangkut urusan ....",
+                options: [
+                    "Akidah dan ibadah",
+                    "Kerja bakti membersihkan lingkungan",
+                    "Jual beli di pasar tradisional",
+                    "Menjenguk tetangga yang sedang sakit"
+                ],
+                answer: 0
+            },
+            {
+                id: 7,
+                topic: "Q.S. Al-Hujurat & Kebaikan",
+                question: "Ketika melihat teman kelas dari suku berbeda kesulitan membawa tumpukan buku perpustakaan, sikap yang sesuai ajaran Surah Al-Hujurat ayat 13 adalah ....",
+                options: [
+                    "Segera membantunya membawakan sebagian buku dengan tulus",
+                    "Membiarkannya karena ia bukan berasal dari suku yang sama",
+                    "Menertawakannya bersama teman-teman yang lain",
+                    "Pura-pura tidak melihat agar tidak merasa lelah"
+                ],
+                answer: 0
+            },
+
+            // --- BAGIAN 2: TOLERANSI, KERUKUNAN & PERSAUDARAAN (7 SOAL) ---
+            {
+                id: 8,
+                topic: "Toleransi & Kerukunan",
+                question: "Sikap toleransi antarumat beragama yang TIDAK diperbolehkan dalam ajaran agama Islam adalah ....",
+                options: [
+                    "Ikut melaksanakan tata cara ibadah agama lain",
+                    "Tidak mengganggu pemeluk agama lain yang sedang beribadah",
+                    "Bekerja bakti membersihkan selokan desa bersama tetangga berbeda agama",
+                    "Menjenguk dan mendoakan kesembuhan tetangga berbeda agama yang sakit"
+                ],
+                answer: 0
+            },
+            {
+                id: 9,
+                topic: "Toleransi & Kerukunan",
+                question: "Rasulullah SAW bersabda: 'Antara seorang mukmin dengan mukmin yang lainnya adalah bagaikan satu bangunan, yang saling menguatkan satu sama lainnya.' Hadis tersebut menjelaskan tentang ....",
+                options: [
+                    "Persaudaraan umat Islam",
+                    "Persaingan dalam mencari harta",
+                    "Perbedaan derajat manusia",
+                    "Kemegahan bangunan masjid"
+                ],
+                answer: 0
+            },
+            {
+                id: 10,
+                topic: "Toleransi & Kerukunan",
+                question: "Ajaran kebaikan yang terdapat dalam agama Islam dan juga diajarkan dalam agama-agama selain Islam adalah ....",
+                options: [
+                    "Berperilaku akhlak mulia seperti jujur dan suka menolong",
+                    "Melaksanakan ibadah puasa di bulan Ramadan",
+                    "Membaca kitab suci Al-Qur'an setiap selesai salat",
+                    "Menunaikan ibadah haji ke tanah suci Mekah"
+                ],
+                answer: 0
+            },
+            {
+                id: 11,
+                topic: "Toleransi & Kerukunan",
+                question: "Sikap toleransi dalam kehidupan sehari-hari dapat diwujudkan melalui hal-hal berikut ini, KECUALI ....",
+                options: [
+                    "Mengikuti keyakinan dan ibadah agama orang lain",
+                    "Memberikan kebebasan kepada orang lain untuk beribadah",
+                    "Mengakui hak setiap individu di lingkungan masyarakat",
+                    "Menghormati keyakinan dan hari besar agama lain"
+                ],
+                answer: 0
+            },
+            {
+                id: 12,
+                topic: "Toleransi & Kerukunan",
+                question: "Akibat buruk yang akan terjadi apabila masyarakat tidak memiliki sikap toleransi beragama adalah ....",
+                options: [
+                    "Terjadinya perselisihan dan perpecahan antarumat beragama",
+                    "Terciptanya perdamaian dan ketenteraman di lingkungan",
+                    "Meningkatnya kesejahteraan dan kemajuan bangsa",
+                    "Terjalinnya persahabatan yang erat antarwarga"
+                ],
+                answer: 0
+            },
+            {
+                id: 13,
+                topic: "Toleransi & Kerukunan",
+                question: "Sikap yang harus dikembangkan dalam mewujudkan persatuan di tengah keragaman bangsa Indonesia adalah ....",
+                options: [
+                    "Menerima keragaman suku dan budaya sebagai kekayaan bangsa",
+                    "Menganggap suku dan budaya sendiri sebagai yang paling hebat",
+                    "Memandang rendah adat istiadat dari daerah lain",
+                    "Memaksakan agar semua perbedaan budaya dihapuskan"
+                ],
+                answer: 0
+            },
+            {
+                id: 14,
+                topic: "Toleransi & Kerukunan",
+                question: "Saat bermain bersama di lapangan, temanmu yang beragama Kristen berpamitan pulang karena akan pergi beribadah ke gereja. Sikapmu yang paling tepat adalah ....",
+                options: [
+                    "Mempersilakannya pulang dengan ramah dan menghormati ibadahnya",
+                    "Melarangnya pulang sebelum permainan selesai",
+                    "Mengejek jadwal ibadahnya di depan teman-teman",
+                    "Memaksanya tetap bermain hingga sore hari"
+                ],
+                answer: 0
+            },
+
+            // --- BAGIAN 3: ASMAUL HUSNA (AL-MALIK, AL-AZIZ, AL-QUDDUS, AL-MU'MIN) (8 SOAL) ---
+            {
+                id: 15,
+                topic: "Asmaul Husna",
+                question: "Asmaul Husna berasal dari bahasa Arab yang artinya adalah ....",
+                options: [
+                    "Nama-nama Allah yang baik dan indah",
+                    "Nama-nama malaikat penjaga surga",
+                    "Nama-nama nabi dan rasul pilihan",
+                    "Nama-nama kitab suci yang diturunkan"
+                ],
+                answer: 0
+            },
+            {
+                id: 16,
+                topic: "Asmaul Husna",
+                question: "Allah SWT memiliki Asmaul Husna Al-Malik yang artinya Allah Maha ....",
+                options: [
+                    "Raja (Penguasa atas semua makhluk-Nya)",
+                    "Suci dari segala kekurangan",
+                    "Pemberi rasa aman",
+                    "Mulia dan Perkasa"
+                ],
+                answer: 0
+            },
+            {
+                id: 17,
+                topic: "Asmaul Husna",
+                question: "Contoh perilaku sehari-hari yang merupakan bukti meneladani Asmaul Husna Al-Quddus adalah ....",
+                options: [
+                    "Mencintai kebersihan badan, pakaian, dan lingkungan sekitar",
+                    "Berlatih menyiapkan perlengkapan sekolah secara mandiri",
+                    "Menjaga rahasia teman yang dipercayakan kepada kita",
+                    "Menolong teman yang sedang terjatuh dari sepeda"
+                ],
+                answer: 0
+            },
+            {
+                id: 18,
+                topic: "Asmaul Husna",
+                question: "Siswa kelas 4 SD yang terbiasa merapikan tempat tidur, memakai sepatu sendiri, dan menyiapkan buku pelajaran tanpa dibantu orang tua sedang meneladani Asmaul Husna ....",
+                options: [
+                    "Al-Aziz",
+                    "Al-Malik",
+                    "Al-Quddus",
+                    "Al-Mu'min"
+                ],
+                answer: 0
+            },
+            {
+                id: 19,
+                topic: "Asmaul Husna",
+                question: "Allah SWT Maha Suci serta terbebas dari segala bentuk kekurangan, cela, dan kelemahan. Pernyataan ini menjelaskan makna Asmaul Husna ....",
+                options: [
+                    "Al-Quddus",
+                    "Al-Malik",
+                    "Al-Aziz",
+                    "Al-Mu'min"
+                ],
+                answer: 0
+            },
+            {
+                id: 20,
+                topic: "Asmaul Husna",
+                question: "Allah SWT memiliki Asmaul Husna Al-Mu'min yang artinya adalah ....",
+                options: [
+                    "Allah SWT Maha Pemberi rasa aman bagi seluruh makhluk-Nya",
+                    "Allah SWT adalah satu-satunya penguasa alam semesta",
+                    "Allah SWT Maha Suci dari segala sifat tercela",
+                    "Allah SWT Maha Perkasa tidak terkalahkan oleh siapa pun"
+                ],
+                answer: 0
+            },
+            {
+                id: 21,
+                topic: "Asmaul Husna",
+                question: "Damar terpilih menjadi ketua kelas 4. Untuk meneladani Asmaul Husna Al-Mu'min, sikap yang harus dilakukan Damar adalah ....",
+                options: [
+                    "Menjaga ketertiban kelas dan tidak mengganggu teman agar suasana aman",
+                    "Memerintah teman-teman sekelas dengan sikap sombong",
+                    "Membiarkan kelas menjadi gaduh saat guru belum datang",
+                    "Mengambil barang milik teman tanpa meminta izin"
+                ],
+                answer: 0
+            },
+            {
+                id: 22,
+                topic: "Asmaul Husna",
+                question: "Menahan amarah, tidak sombong, dan tidak menyalahgunakan jabatan sebagai pengurus kelas merupakan cara meneladani Asmaul Husna ....",
+                options: [
+                    "Al-Malik",
+                    "Al-Quddus",
+                    "Al-Mu'min",
+                    "Al-Aziz"
+                ],
+                answer: 0
+            },
+
+            // --- BAGIAN 4: AKIL BALIG, TANDA-TANDA & KEWAJIBANNYA (7 SOAL) ---
+            {
+                id: 23,
+                topic: "Usia Balig & Kewajiban",
+                question: "Tanda utama masuknya usia akil balig pada anak perempuan menurut ilmu fikih ditandai dengan mengalami ....",
+                options: [
+                    "Menstruasi atau haid",
+                    "Ihtilam atau mimpi basah",
+                    "Tumbuhnya jakun di leher",
+                    "Suara menjadi lebih berat dan besar"
+                ],
+                answer: 0
+            },
+            {
+                id: 24,
+                topic: "Usia Balig & Kewajiban",
+                question: "Apabila seorang anak laki-laki maupun perempuan belum mengalami tanda fisik balig, maka batas akhir pasti usia balig menurut syariat Islam adalah genap berumur ... tahun.",
+                options: [
+                    "15",
+                    "13",
+                    "14",
+                    "17"
+                ],
+                answer: 0
+            },
+            {
+                id: 25,
+                topic: "Usia Balig & Kewajiban",
+                question: "Tanda utama akil balig secara biologis pada laki-laki dan perempuan berturut-turut ditandai dengan adanya ....",
+                options: [
+                    "Mimpi basah (ihtilam) dan menstruasi (haid)",
+                    "Tumbuh kumis dan rambut memanjang",
+                    "Timbul jerawat dan badan bertambah tinggi",
+                    "Suka berolahraga dan gemar membaca"
+                ],
+                answer: 0
+            },
+            {
+                id: 26,
+                topic: "Usia Balig & Kewajiban",
+                question: "Fatimah adalah seorang remaja putri yang sudah berusia 16 tahun, namun ia belum pernah mengalami haid. Bagaimana status hukum Fatimah dalam Islam?",
+                options: [
+                    "Sudah balig, karena umurnya telah melampaui batas 15 tahun",
+                    "Belum balig, karena belum pernah mengalami haid sama sekali",
+                    "Akan dianggap balig jika sudah berusia 20 tahun",
+                    "Belum wajib melaksanakan salat lima waktu"
+                ],
+                answer: 0
+            },
+            {
+                id: 27,
+                topic: "Usia Balig & Kewajiban",
+                question: "Salah satu kewajiban syariat yang harus ditaati oleh anak laki-laki maupun perempuan yang sudah memasuki usia balig adalah ....",
+                options: [
+                    "Menutup aurat dengan pakaian yang sopan sesuai syariat",
+                    "Bekerja mencari nafkah untuk seluruh keluarga",
+                    "Berhenti sekolah dan membantu di rumah saja",
+                    "Membeli kendaraan pribadi sendiri"
+                ],
+                answer: 0
+            },
+            {
+                id: 28,
+                topic: "Usia Balig & Kewajiban",
+                question: "Segala amal perbuatan baik maupun buruk yang dikerjakan oleh seseorang yang sudah balig (mukalaf) akan mendapatkan balasan dari Allah SWT dan ditanggung oleh ....",
+                options: [
+                    "Dirinya sendiri",
+                    "Kedua orang tuanya",
+                    "Teman-teman dekatnya",
+                    "Seluruh anggota keluarganya"
+                ],
+                answer: 0
+            },
+            {
+                id: 29,
+                topic: "Usia Balig & Kewajiban",
+                question: "Hukum melaksanakan ibadah pokok seperti salat fardu lima waktu dan puasa Ramadan bagi umat Islam yang sudah balig adalah ....",
+                options: [
+                    "Wajib",
+                    "Sunah",
+                    "Makruh",
+                    "Mubah"
+                ],
+                answer: 0
+            },
+
+            // --- BAGIAN 5: SEJARAH HIJRAH NABI MUHAMMAD SAW KE MADINAH (11 SOAL) ---
+            {
+                id: 30,
+                topic: "Hijrah Nabi Muhammad SAW",
+                question: "Sebab utama yang mendorong Nabi Muhammad SAW dan para sahabat melakukan hijrah dari Mekah ke Madinah adalah ....",
+                options: [
+                    "Kota Mekah sudah tidak aman untuk berdakwah karena tekanan kafir Quraisy",
+                    "Cuaca di kota Mekah terlalu panas dan kering sepanjang tahun",
+                    "Di kota Mekah tidak pernah turun hujan selama bertahun-tahun",
+                    "Nabi Muhammad SAW ingin berdagang ke negeri yang lebih jauh"
+                ],
+                answer: 0
+            },
+            {
+                id: 31,
+                topic: "Hijrah Nabi Muhammad SAW",
+                question: "Sahabat pemberani yang rela tidur di tempat tidur Nabi Muhammad SAW dengan memakai selimut Nabi pada malam pengepungan rumah beliau adalah ....",
+                options: [
+                    "Ali bin Abi Thalib",
+                    "Umar bin Khattab",
+                    "Utsman bin Affan",
+                    "Zaid bin Tsabit"
+                ],
+                answer: 0
+            },
+            {
+                id: 32,
+                topic: "Hijrah Nabi Muhammad SAW",
+                question: "Dalam perjalanan hijrah menuju Madinah untuk menghindari kejaran kaum kafir Quraisy, Nabi Muhammad SAW sempat bersembunyi di ....",
+                options: [
+                    "Gua Tsur",
+                    "Gua Hira",
+                    "Jabal Rahmah",
+                    "Bukit Safa"
+                ],
+                answer: 0
+            },
+            {
+                id: 33,
+                topic: "Hijrah Nabi Muhammad SAW",
+                question: "Nabi Muhammad SAW dan sahabatnya bersembunyi di dalam gua saat peristiwa hijrah selama ....",
+                options: [
+                    "Tiga hari tiga malam",
+                    "Dua hari dua malam",
+                    "Empat hari empat malam",
+                    "Lima hari lima malam"
+                ],
+                answer: 0
+            },
+            {
+                id: 34,
+                topic: "Hijrah Nabi Muhammad SAW",
+                question: "Sahabat setia yang menemani Nabi Muhammad SAW sejak berangkat dari Mekah, bersembunyi di gua, hingga tiba di Madinah adalah ....",
+                options: [
+                    "Abu Bakar Ash-Shiddiq",
+                    "Ali bin Abi Thalib",
+                    "Umar bin Khattab",
+                    "Bilal bin Rabah"
+                ],
+                answer: 0
+            },
+            {
+                id: 35,
+                topic: "Hijrah Nabi Muhammad SAW",
+                question: "Masjid pertama yang dibangun oleh Nabi Muhammad SAW ketika tiba di pinggiran kota Madinah dalam perjalanan hijrah adalah ....",
+                options: [
+                    "Masjid Quba",
+                    "Masjid Nabawi",
+                    "Masjidil Haram",
+                    "Masjid Al-Aqsa"
+                ],
+                answer: 0
+            },
+            {
+                id: 36,
+                topic: "Hijrah Nabi Muhammad SAW",
+                question: "Sebutan bagi para sahabat Nabi Muhammad SAW yang ikut berpindah (hijrah) dari kota Mekah menuju kota Madinah adalah kaum ....",
+                options: [
+                    "Muhajirin",
+                    "Ansar",
+                    "Musafir",
+                    "Badui"
+                ],
+                answer: 0
+            },
+            {
+                id: 37,
+                topic: "Hijrah Nabi Muhammad SAW",
+                question: "Sebutan bagi penduduk asli kota Madinah yang menyambut dengan gembira serta menolong Nabi Muhammad SAW dan kaum Muhajirin adalah kaum ....",
+                options: [
+                    "Ansar",
+                    "Muhajirin",
+                    "Quraisy",
+                    "Hawazin"
+                ],
+                answer: 0
+            },
+            {
+                id: 38,
+                topic: "Hijrah Nabi Muhammad SAW",
+                question: "Penunggang kuda tangguh dari suku Quraisy yang mengejar Nabi Muhammad SAW karena tergiur sayembara hadiah 100 ekor unta, namun akhirnya gagal dan masuk Islam adalah ....",
+                options: [
+                    "Suraqah bin Malik",
+                    "Abu Lahab",
+                    "Abu Jahal",
+                    "Walid bin Mughirah"
+                ],
+                answer: 0
+            },
+            {
+                id: 39,
+                topic: "Hijrah Nabi Muhammad SAW",
+                question: "Pada peristiwa hijrah, Nabi Muhammad SAW dan Abu Bakar menyusun strategi perjalanan yang matang lalu berserah diri sepenuhnya kepada Allah SWT. Sikap terpuji ini disebut ....",
+                options: [
+                    "Ikhtiar dan tawakal",
+                    "Sombong dan tergesa-gesa",
+                    "Pesimis dan mudah menyerah",
+                    "Ragu-ragu dan bimbang"
+                ],
+                answer: 0
+            },
+            {
+                id: 40,
+                topic: "Hijrah Nabi Muhammad SAW",
+                question: "Para pemuda pilihan kaum musyrik Quraisy gagal menemukan Nabi Muhammad SAW dan Abu Bakar di mulut Gua Tsur karena atas pertolongan Allah SWT pintu gua tertutup oleh ....",
+                options: [
+                    "Sarang laba-laba dan sarang burung merpati yang bertelur",
+                    "Batu karang raksasa yang jatuh dari puncak gunung",
+                    "Badai pasir yang sangat lebat selama seminggu",
+                    "Pagar kayu tinggi yang dibuat oleh penduduk desa"
+                ],
+                answer: 0
+            }
+        ];
+
+        /**
+         * =========================================================================
+         * STATE APLIKASI & VARIABEL SESI
+         * =========================================================================
+         */
+        let gameState = {
+            studentName: "",
+            studentClass: "",
+            sessionId: "",
+            questions: [],         // 40 soal yang sudah diacak urutan & opsinya
+            userAnswers: [],       // Menyimpan index pilihan siswa (0-3) atau null
+            currentIndex: 0,
+            startTime: null,
+            elapsedSeconds: 0,
+            timerInterval: null,
+            isSubmitted: false,
+            isSubmitting: false
+        };
+
+        // Konfigurasi Audio (Tone.js)
+        let audioState = {
+            sfxEnabled: true,
+            musicEnabled: false,
+            initialized: false,
+            musicLoop: null,
+            synth: null
+        };
+
+        /**
+         * =========================================================================
+         * SISTEM AUDIO INTERAKTIF (TONE.JS - TANPA URL EKSTERNAL)
+         * =========================================================================
+         */
+        async function initAudio() {
+            if (audioState.initialized) return;
+            try {
+                await Tone.start();
+                audioState.synth = new Tone.PolySynth(Tone.Synth, {
+                    oscillator: { type: "triangle" },
+                    envelope: { attack: 0.02, decay: 0.15, sustain: 0.2, release: 0.4 }
+                }).toDestination();
+                audioState.synth.volume.value = -8;
+
+                // Melodi latar bernuansa Islami lembut (skala Hijaz / pentatonik damai)
+                const melodyNotes = ["D4", "F4", "G4", "A4", "Bb4", "A4", "G4", "F4", "E4", "D4", "A3", "D4"];
+                let step = 0;
+                const bgSynth = new Tone.Synth({
+                    oscillator: { type: "sine" },
+                    envelope: { attack: 0.1, decay: 0.3, sustain: 0.2, release: 0.8 }
+                }).toDestination();
+                bgSynth.volume.value = -20;
+
+                audioState.musicLoop = new Tone.Loop((time) => {
+                    if (audioState.musicEnabled) {
+                        bgSynth.triggerAttackRelease(melodyNotes[step % melodyNotes.length], "4n", time);
+                        step++;
+                    }
+                }, "2n");
+
+                Tone.Transport.bpm.value = 96;
+                Tone.Transport.start();
+                audioState.musicLoop.start(0);
+                audioState.initialized = true;
+            } catch (e) {
+                console.warn("Audio belum aktif:", e);
+            }
+        }
+
+        function playSfx(type) {
+            if (!audioState.sfxEnabled) return;
+            initAudio().then(() => {
+                if (!audioState.synth) return;
+                const now = Tone.now();
+                if (type === "select") {
+                    audioState.synth.triggerAttackRelease(["C5", "E5"], "16n", now);
+                } else if (type === "nav") {
+                    audioState.synth.triggerAttackRelease("G4", "32n", now);
+                } else if (type === "start") {
+                    audioState.synth.triggerAttackRelease(["C4", "E4", "G4", "C5"], "8n", now);
+                } else if (type === "win") {
+                    audioState.synth.triggerAttackRelease(["C4", "E4", "G4"], "8n", now);
+                    audioState.synth.triggerAttackRelease(["F4", "A4", "C5"], "8n", now + 0.15);
+                    audioState.synth.triggerAttackRelease(["G4", "B4", "D5", "G5"], "4n", now + 0.3);
+                } else if (type === "warn") {
+                    audioState.synth.triggerAttackRelease(["E4", "Eb4"], "8n", now);
+                }
+            });
+        }
+
+        function toggleMusic() {
+            initAudio().then(() => {
+                audioState.musicEnabled = !audioState.musicEnabled;
+                document.getElementById("icon-music").textContent = audioState.musicEnabled ? "🎵" : "🔇";
+                document.getElementById("label-music").textContent = audioState.musicEnabled ? "Musik On" : "Musik Off";
+                showToast(audioState.musicEnabled ? "Musik latar dinyalakan 🎵" : "Musik latar dimatikan 🔇", "info");
+            });
+        }
+
+        function toggleSfx() {
+            audioState.sfxEnabled = !audioState.sfxEnabled;
+            document.getElementById("icon-sfx").textContent = audioState.sfxEnabled ? "🔊" : "🔈";
+            document.getElementById("label-sfx").textContent = audioState.sfxEnabled ? "SFX On" : "SFX Off";
+            if (audioState.sfxEnabled) playSfx("select");
+        }
+
+        /**
+         * =========================================================================
+         * MODE LAYAR PENUH (FULLSCREEN) & NOTIFIKASI TOAST
+         * =========================================================================
+         */
+        function toggleFullscreen() {
+            if (!document.fullscreenElement) {
+                document.documentElement.requestFullscreen().catch(() => {
+                    showToast("Browser membatasi mode layar penuh otomatis.", "warn");
+                });
+            } else {
+                if (document.exitFullscreen) {
+                    document.exitFullscreen();
+                }
+            }
+        }
+
+        let toastTimeout = null;
+        function showToast(message, type = "warn") {
+            const container = document.getElementById("toast-container");
+            const box = document.getElementById("toast-box");
+            const icon = document.getElementById("toast-icon");
+            const msg = document.getElementById("toast-message");
+
+            msg.textContent = message;
+            if (type === "success") {
+                box.className = "bg-emerald-600 text-white px-5 py-3.5 rounded-2xl shadow-2xl border-2 border-white flex items-center gap-3 font-bold text-sm sm:text-base";
+                icon.textContent = "✅";
+            } else if (type === "info") {
+                box.className = "bg-sky-600 text-white px-5 py-3.5 rounded-2xl shadow-2xl border-2 border-white flex items-center gap-3 font-bold text-sm sm:text-base";
+                icon.textContent = "ℹ️";
+            } else {
+                box.className = "bg-rose-600 text-white px-5 py-3.5 rounded-2xl shadow-2xl border-2 border-white flex items-center gap-3 font-bold text-sm sm:text-base";
+                icon.textContent = "⚠️";
+            }
+
+            container.classList.remove("opacity-0", "-translate-y-4");
+            container.classList.add("opacity-100", "translate-y-0");
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                container.classList.remove("opacity-100", "translate-y-0");
+                container.classList.add("opacity-0", "-translate-y-4");
+            }, 3200);
+        }
+
+        /**
+         * =========================================================================
+         * ALGORITMA PENGACAKAN SOAL & PILIHAN JAWABAN (FISHER-YATES SHUFFLE)
+         * =========================================================================
+         */
+        function shuffleArray(array) {
+            const arr = [...array];
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        function prepareRandomizedQuestions() {
+            // 1. Acak urutan 40 soal
+            const shuffledQuestions = shuffleArray(QUESTION_BANK);
+
+            // 2. Untuk setiap soal, acak ke-4 pilihan jawabannya sambil menjaga kunci jawaban tetap akurat
+            return shuffledQuestions.map((q) => {
+                const indexedOptions = q.options.map((text, idx) => ({
+                    text: text,
+                    isCorrect: idx === q.answer
+                }));
+                const shuffledOptions = shuffleArray(indexedOptions);
+                const newCorrectIndex = shuffledOptions.findIndex(opt => opt.isCorrect);
+
+                return {
+                    id: q.id,
+                    topic: q.topic,
+                    question: q.question,
+                    options: shuffledOptions.map(opt => opt.text),
+                    correctIndex: newCorrectIndex
+                };
+            });
+        }
+
+        /**
+         * =========================================================================
+         * ALUR PERMAINAN (MULAI, NAVIGASI SOAL, TIMER, KONFIRMASI)
+         * =========================================================================
+         */
+        function switchScreen(screenId) {
+            ["screen-welcome", "screen-quiz", "screen-confirm", "screen-result"].forEach(id => {
+                const el = document.getElementById(id);
+                el.classList.add("hidden");
+                el.classList.remove("flex");
+            });
+            const target = document.getElementById(screenId);
+            target.classList.remove("hidden");
+            if (screenId === "screen-quiz") {
+                target.classList.add("flex");
+            }
+        }
+
+        function startGame() {
+            const namaInput = document.getElementById("input-nama").value.trim();
+            const kelasInput = document.getElementById("input-kelas").value.trim();
+
+            if (!namaInput) {
+                playSfx("warn");
+                showToast("Mohon isi NAMA LENGKAP terlebih dahulu ya!", "warn");
+                document.getElementById("input-nama").focus();
+                return;
+            }
+            if (!kelasInput) {
+                playSfx("warn");
+                showToast("Mohon isi KELAS terlebih dahulu ya!", "warn");
+                document.getElementById("input-kelas").focus();
+                return;
+            }
+
+            playSfx("start");
+
+            // Inisialisasi sesi baru
+            gameState.studentName = namaInput;
+            gameState.studentClass = kelasInput.toUpperCase();
+            gameState.sessionId = "SESI-" + Date.now() + "-" + Math.random().toString(36).substring(2, 7).toUpperCase();
+            gameState.questions = prepareRandomizedQuestions();
+            gameState.userAnswers = new Array(gameState.questions.length).fill(null);
+            gameState.currentIndex = 0;
+            gameState.elapsedSeconds = 0;
+            gameState.isSubmitted = false;
+            gameState.isSubmitting = false;
+
+            // Update HUD
+            document.getElementById("hud-nama").textContent = gameState.studentName;
+            document.getElementById("hud-kelas").textContent = "Kelas: " + gameState.studentClass;
+
+            startTimer();
+            switchScreen("screen-quiz");
+            renderQuestion();
+        }
+
+        function startTimer() {
+            clearInterval(gameState.timerInterval);
+            updateTimerDisplay();
+            gameState.timerInterval = setInterval(() => {
+                gameState.elapsedSeconds++;
+                updateTimerDisplay();
+            }, 1000);
+        }
+
+        function formatDuration(totalSeconds) {
+            const mins = Math.floor(totalSeconds / 60);
+            const secs = totalSeconds % 60;
+            return String(mins).padStart(2, "0") + ":" + String(secs).padStart(2, "0");
+        }
+
+        function updateTimerDisplay() {
+            document.getElementById("hud-timer").textContent = formatDuration(gameState.elapsedSeconds);
+        }
+
+        function renderQuestion() {
+            const idx = gameState.currentIndex;
+            const q = gameState.questions[idx];
+            const total = gameState.questions.length;
+            const selectedOption = gameState.userAnswers[idx];
+
+            // Animasi kartu soal
+            const card = document.getElementById("question-card");
+            card.classList.remove("animate-slide-in");
+            void card.offsetWidth; // trigger reflow
+            card.classList.add("animate-slide-in");
+
+            // Update header soal & progress
+            document.getElementById("q-current-num").textContent = idx + 1;
+            document.getElementById("q-topic-badge").textContent = q.topic;
+            document.getElementById("q-text").textContent = q.question;
+
+            const answeredCount = gameState.userAnswers.filter(a => a !== null).length;
+            document.getElementById("badge-answered").textContent = `${answeredCount}/${total}`;
+            document.getElementById("progress-bar").style.width = `${((idx + 1) / total) * 100}%`;
+
+            // Render 4 tombol pilihan A, B, C, D
+            const labels = ["A", "B", "C", "D"];
+            const container = document.getElementById("options-container");
+            container.innerHTML = "";
+
+            q.options.forEach((optText, optIdx) => {
+                const isSelected = selectedOption === optIdx;
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.onclick = () => selectOption(optIdx);
+
+                btn.className = isSelected
+                    ? "btn-3d w-full text-left p-4 sm:p-4 rounded-2xl border-3 border-emerald-600 bg-gradient-to-r from-emerald-500 to-teal-600 text-white font-bold flex items-center gap-3.5 transition-all"
+                    : "btn-3d w-full text-left p-4 sm:p-4 rounded-2xl border-2 border-slate-200 hover:border-amber-400 bg-white hover:bg-amber-50/60 text-slate-800 font-semibold flex items-center gap-3.5 transition-all";
+
+                const badgeClass = isSelected
+                    ? "w-10 h-10 shrink-0 rounded-xl bg-amber-300 text-emerald-950 font-display font-bold text-lg flex items-center justify-center shadow"
+                    : "w-10 h-10 shrink-0 rounded-xl bg-emerald-100 text-emerald-800 font-display font-bold text-lg flex items-center justify-center";
+
+                btn.innerHTML = `
+                    <span class="${badgeClass}">${labels[optIdx]}</span>
+                    <span class="text-sm sm:text-base leading-snug">${optText}</span>
+                `;
+                container.appendChild(btn);
+            });
+
+            // Atur status tombol Sebelumnya & Selanjutnya
+            document.getElementById("btn-prev").disabled = (idx === 0);
+            const nextLabel = document.getElementById("btn-next-label");
+            const nextIcon = document.getElementById("btn-next-icon");
+            if (idx === total - 1) {
+                nextLabel.textContent = "SELESAI & PERIKSA";
+                nextIcon.textContent = "✅";
+            } else {
+                nextLabel.textContent = "SELANJUTNYA";
+                nextIcon.textContent = "➡️";
+            }
+        }
+
+        function selectOption(optIdx) {
+            gameState.userAnswers[gameState.currentIndex] = optIdx;
+            playSfx("select");
+            renderQuestion();
+        }
+
+        function prevQuestion() {
+            if (gameState.currentIndex > 0) {
+                playSfx("nav");
+                gameState.currentIndex--;
+                renderQuestion();
+            }
+        }
+
+        function nextQuestion() {
+            if (gameState.currentIndex < gameState.questions.length - 1) {
+                playSfx("nav");
+                gameState.currentIndex++;
+                renderQuestion();
+            } else {
+                openConfirmScreen();
+            }
+        }
+
+        /**
+         * =========================================================================
+         * MODAL PETA NOMOR SOAL (1-40)
+         * =========================================================================
+         */
+        function openNavModal() {
+            playSfx("nav");
+            const grid = document.getElementById("nav-grid");
+            grid.innerHTML = "";
+
+            gameState.questions.forEach((_, idx) => {
+                const isAnswered = gameState.userAnswers[idx] !== null;
+                const isCurrent = idx === gameState.currentIndex;
+
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.textContent = idx + 1;
+                btn.onclick = () => {
+                    gameState.currentIndex = idx;
+                    closeNavModal();
+                    renderQuestion();
+                };
+
+                let classes = "h-10 rounded-xl font-display font-bold text-sm transition flex items-center justify-center ";
+                if (isCurrent) {
+                    classes += "ring-2 ring-amber-500 bg-amber-100 text-amber-900 ";
+                } else if (isAnswered) {
+                    classes += "bg-emerald-500 text-white shadow-sm ";
+                } else {
+                    classes += "bg-slate-100 text-slate-600 border border-slate-300 hover:bg-slate-200 ";
+                }
+                btn.className = classes;
+                grid.appendChild(btn);
+            });
+
+            const modal = document.getElementById("modal-nav");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+        }
+
+        function closeNavModal() {
+            const modal = document.getElementById("modal-nav");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+        }
+
+        /**
+         * =========================================================================
+         * HALAMAN KONFIRMASI & PENILAIAN OTOMATIS + PENGIRIMAN KE SPREADSHEET
+         * =========================================================================
+         */
+        function openConfirmScreen() {
+            playSfx("nav");
+            const total = gameState.questions.length;
+            const answered = gameState.userAnswers.filter(a => a !== null).length;
+            const unanswered = total - answered;
+
+            document.getElementById("confirm-answered").textContent = answered;
+            document.getElementById("confirm-unanswered").textContent = unanswered;
+
+            const warningBox = document.getElementById("confirm-warning");
+            if (unanswered > 0) {
+                warningBox.classList.remove("hidden");
+            } else {
+                warningBox.classList.add("hidden");
+            }
+
+            switchScreen("screen-confirm");
+        }
+
+        function backToQuiz() {
+            playSfx("nav");
+            // Arahkan ke soal pertama yang belum dijawab jika ada
+            const firstUnanswered = gameState.userAnswers.findIndex(a => a === null);
+            if (firstUnanswered !== -1) {
+                gameState.currentIndex = firstUnanswered;
+            }
+            switchScreen("screen-quiz");
+            renderQuestion();
+        }
+
+        function getMotivationCategory(score) {
+            if (score >= 90) return { text: "LUAR BIASA! KAMU HEBAT!", trophy: "🏆" };
+            if (score >= 80) return { text: "SANGAT BAGUS! TERUS BELAJAR!", trophy: "🥇" };
+            if (score >= 70) return { text: "BAGUS! TINGKATKAN LAGI!", trophy: "🌟" };
+            if (score >= 60) return { text: "TETAP SEMANGAT!", trophy: "💪" };
+            return { text: "JANGAN MENYERAH, TERUS BERLATIH!", trophy: "📖" };
+        }
+
+        // Simpan payload terakhir di memori/localStorage agar tahan jika koneksi putus
+        let lastSubmissionPayload = null;
+
+        async function submitAnswers() {
+            // Cegah pengiriman ganda dalam satu sesi
+            if (gameState.isSubmitted || gameState.isSubmitting) {
+                showToast("Jawaban untuk sesi ini sudah dikirim.", "info");
+                return;
+            }
+
+            gameState.isSubmitting = true;
+            clearInterval(gameState.timerInterval);
+
+            // Hitung skor di klien untuk ditampilkan di halaman hasil
+            let correctCount = 0;
+            const totalQuestions = gameState.questions.length;
+
+            // Susun paket jawaban siswa (tanpa mengirimkan kunci jawaban dari klien)
+            const answerSheet = gameState.questions.map((q, idx) => {
+                const chosenIdx = gameState.userAnswers[idx];
+                const chosenText = chosenIdx !== null ? q.options[chosenIdx] : "";
+                if (chosenIdx === q.correctIndex) {
+                    correctCount++;
+                }
+                return {
+                    questionId: q.id,
+                    chosenText: chosenText
+                };
+            });
+
+            const wrongCount = totalQuestions - correctCount;
+            const finalScore = Math.round((correctCount / totalQuestions) * 100 * 10) / 10;
+            const percentage = Math.round((correctCount / totalQuestions) * 100);
+            const formattedTime = formatDuration(gameState.elapsedSeconds);
+            const motivation = getMotivationCategory(finalScore);
+
+            // Tampilkan layar hasil
+            document.getElementById("res-nama").textContent = gameState.studentName;
+            document.getElementById("res-kelas").textContent = "Kelas: " + gameState.studentClass;
+            document.getElementById("res-score").textContent = finalScore;
+            document.getElementById("res-correct").textContent = correctCount;
+            document.getElementById("res-wrong").textContent = wrongCount;
+            document.getElementById("res-percent").textContent = percentage + "%";
+            document.getElementById("res-time").textContent = formattedTime;
+            document.getElementById("result-motivation").textContent = motivation.text;
+            document.getElementById("result-trophy").textContent = motivation.trophy;
+
+            switchScreen("screen-result");
+            playSfx("win");
+
+            if (finalScore >= 70 && typeof confetti === "function") {
+                confetti({ particleCount: 90, spread: 75, origin: { y: 0.6 } });
+            }
+
+            // Siapkan data aman untuk dikirim ke Google Apps Script (Server akan memvalidasi ulang)
+            lastSubmissionPayload = {
+                sessionId: gameState.sessionId,
+                namaLengkap: gameState.studentName,
+                kelas: gameState.studentClass,
+                waktuPengerjaan: formattedTime,
+                detikPengerjaan: gameState.elapsedSeconds,
+                jawabanSiswa: answerSheet
+            };
+
+            await sendToGoogleSpreadsheet(lastSubmissionPayload);
+        }
+
+        async function sendToGoogleSpreadsheet(payload) {
+            const banner = document.getElementById("sync-status-banner");
+
+            // Cek apakah URL Apps Script masih placeholder
+            if (!GAS_WEB_APP_URL || GAS_WEB_APP_URL.includes("GANTI_DENGAN_ID")) {
+                gameState.isSubmitting = false;
+                banner.className = "mb-4 px-4 py-3 rounded-2xl border-2 text-xs sm:text-sm font-extrabold flex flex-wrap items-center justify-center gap-2 bg-amber-50 border-amber-400 text-amber-900";
+                banner.innerHTML = `
+                    <span>⚠️ URL Google Apps Script belum dipasang di kode. Hasil dihitung lokal.</span>
+                `;
+                return;
+            }
+
+            banner.className = "mb-4 px-4 py-3 rounded-2xl border-2 text-xs sm:text-sm font-extrabold flex flex-wrap items-center justify-center gap-2 bg-sky-50 border-sky-300 text-sky-800";
+            banner.innerHTML = `<span class="animate-spin">⏳</span><span>Menyimpan hasil ke Google Spreadsheet...</span>`;
+
+            try {
+                // Gunakan text/plain agar kompatibel penuh dengan CORS Google Apps Script doPost
+                const response = await fetch(GAS_WEB_APP_URL, {
+                    method: "POST",
+                    headers: { "Content-Type": "text/plain;charset=utf-8" },
+                    body: JSON.stringify(payload)
+                });
+
+                if (!response.ok) {
+                    throw new Error("Server merespons dengan status " + response.status);
+                }
+
+                const result = await response.json();
+
+                if (result.status === "success" || result.status === "duplicate") {
+                    gameState.isSubmitted = true;
+                    gameState.isSubmitting = false;
+                    banner.className = "mb-4 px-4 py-3 rounded-2xl border-2 text-xs sm:text-sm font-extrabold flex items-center justify-center gap-2 bg-emerald-50 border-emerald-400 text-emerald-800";
+                    banner.innerHTML = `<span>✅</span><span>BERHASIL DISIMPAN ke Google Spreadsheet!</span>`;
+                    showToast("BERHASIL DISIMPAN ke Spreadsheet!", "success");
+                } else {
+                    throw new Error(result.message || "Gagal memvalidasi data di server.");
+                }
+            } catch (error) {
+                gameState.isSubmitting = false;
+                banner.className = "mb-4 px-4 py-3 rounded-2xl border-2 text-xs sm:text-sm font-extrabold flex flex-wrap items-center justify-center gap-2 bg-rose-50 border-rose-400 text-rose-800";
+                banner.innerHTML = `
+                    <span>❌ Gagal terhubung ke server (${error.message}).</span>
+                    <button onclick="retrySendSpreadsheet()" class="bg-rose-600 hover:bg-rose-700 text-white px-3 py-1 rounded-xl text-xs font-extrabold shadow">
+                        🔄 Coba Kirim Kembali
+                    </button>
+                `;
+                showToast("Koneksi terputus! Tekan tombol Coba Kirim Kembali.", "warn");
+            }
+        }
+
+        function retrySendSpreadsheet() {
+            if (lastSubmissionPayload && !gameState.isSubmitted && !gameState.isSubmitting) {
+                gameState.isSubmitting = true;
+                sendToGoogleSpreadsheet(lastSubmissionPayload);
+            }
+        }
+
+        /**
+         * =========================================================================
+         * TOMBOL MAIN LAGI & KEMBALI KE BERANDA
+         * =========================================================================
+         */
+        function playAgain() {
+            playSfx("start");
+            // Mulai sesi baru dengan nama & kelas yang sama, soal diacak ulang
+            gameState.sessionId = "SESI-" + Date.now() + "-" + Math.random().toString(36).substring(2, 7).toUpperCase();
+            gameState.questions = prepareRandomizedQuestions();
+            gameState.userAnswers = new Array(gameState.questions.length).fill(null);
+            gameState.currentIndex = 0;
+            gameState.elapsedSeconds = 0;
+            gameState.isSubmitted = false;
+            gameState.isSubmitting = false;
+
+            startTimer();
+            switchScreen("screen-quiz");
+            renderQuestion();
+        }
+
+        function goHome() {
+            playSfx("nav");
+            clearInterval(gameState.timerInterval);
+            switchScreen("screen-welcome");
+        }
+    </script>
+</body>
+</html>
